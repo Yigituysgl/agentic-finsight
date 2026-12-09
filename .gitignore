@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets: only the template is committed
+.env
+.env.*
+!.env.example
+
+# Local data: vector store, cached filings, generated reports
+data/
+output/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Editor and OS
+.vscode/
+Thumbs.db
+.DS_Store
