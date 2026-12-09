@@ -7,7 +7,12 @@ authors = [
     { name = "Yigituysgl", email = "118074055+Yigituysgl@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "langchain-groq>=1.2.1",
+    "langchain[mcp]>=1.5.3",
+    "langgraph>=1.3.0",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 agentic-finsight = "agentic_finsight:main"
@@ -15,3 +20,9 @@ agentic-finsight = "agentic_finsight:main"
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
