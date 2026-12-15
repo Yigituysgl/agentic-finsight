@@ -1,0 +1,39 @@
+{
+  "ticker": "MSFT",
+  "company_name": "MICROSOFT CORP",
+  "metric": "FreeCashFlow",
+  "unit": "USD",
+  "points": [
+    {
+      "period_end": "2022-06-30",
+      "value": 65149000000.0,
+      "growth": 0.1609,
+      "source_filed": "2024-07-30"
+    },
+    {
+      "period_end": "2023-06-30",
+      "value": 59475000000.0,
+      "growth": -0.0871,
+      "source_filed": "2025-07-30"
+    },
+    {
+      "period_end": "2024-06-30",
+      "value": 74071000000.0,
+      "growth": 0.2454,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2025-06-30",
+      "value": 71611000000.0,
+      "growth": -0.0332,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2026-06-30",
+      "value": 66987000000.0,
+      "growth": -0.0646,
+      "source_filed": "2026-07-29"
+    }
+  ],
+  "cagr": 0.007
+}

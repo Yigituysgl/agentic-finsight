@@ -1,0 +1,39 @@
+{
+  "ticker": "MSFT",
+  "company_name": "MICROSOFT CORP",
+  "metric": "NetIncomeLoss",
+  "unit": "USD",
+  "points": [
+    {
+      "period_end": "2022-06-30",
+      "value": 72738000000.0,
+      "growth": 0.1872,
+      "source_filed": "2024-07-30"
+    },
+    {
+      "period_end": "2023-06-30",
+      "value": 72361000000.0,
+      "growth": -0.0052,
+      "source_filed": "2025-07-30"
+    },
+    {
+      "period_end": "2024-06-30",
+      "value": 88136000000.0,
+      "growth": 0.218,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2025-06-30",
+      "value": 101832000000.0,
+      "growth": 0.1554,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2026-06-30",
+      "value": 133749000000.0,
+      "growth": 0.3134,
+      "source_filed": "2026-07-29"
+    }
+  ],
+  "cagr": 0.1645
+}

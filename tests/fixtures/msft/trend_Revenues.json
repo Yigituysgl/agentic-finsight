@@ -1,0 +1,39 @@
+{
+  "ticker": "MSFT",
+  "company_name": "MICROSOFT CORP",
+  "metric": "Revenues",
+  "unit": "USD",
+  "points": [
+    {
+      "period_end": "2022-06-30",
+      "value": 198270000000.0,
+      "growth": 0.1796,
+      "source_filed": "2024-07-30"
+    },
+    {
+      "period_end": "2023-06-30",
+      "value": 211915000000.0,
+      "growth": 0.0688,
+      "source_filed": "2025-07-30"
+    },
+    {
+      "period_end": "2024-06-30",
+      "value": 245122000000.0,
+      "growth": 0.1567,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2025-06-30",
+      "value": 281724000000.0,
+      "growth": 0.1493,
+      "source_filed": "2026-07-29"
+    },
+    {
+      "period_end": "2026-06-30",
+      "value": 331839000000.0,
+      "growth": 0.1779,
+      "source_filed": "2026-07-29"
+    }
+  ],
+  "cagr": 0.1374
+}

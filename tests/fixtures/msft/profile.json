@@ -1,0 +1,14 @@
+{
+  "name": "MICROSOFT CORP",
+  "cik": "0000789019",
+  "tickers": [
+    "MSFT"
+  ],
+  "exchanges": [
+    "Nasdaq"
+  ],
+  "industry": "Services-Prepackaged Software",
+  "sic_code": "7372",
+  "fiscal_year_end": "06-30",
+  "state_of_incorporation": "WA"
+}

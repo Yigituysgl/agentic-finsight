@@ -1,0 +1,112 @@
+{
+  "ticker": "MSFT",
+  "company_name": "MICROSOFT CORP",
+  "period_end": "2026-06-30",
+  "source_form": "10-K",
+  "source_filed": "2026-07-29",
+  "ratios": [
+    {
+      "name": "Debt to equity",
+      "formula": "Liabilities / StockholdersEquity",
+      "value": 0.7143,
+      "inputs": {
+        "Liabilities": 315989000000.0,
+        "StockholdersEquity": 442387000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Current ratio",
+      "formula": "AssetsCurrent / LiabilitiesCurrent",
+      "value": 1.2303,
+      "inputs": {
+        "AssetsCurrent": 207710000000.0,
+        "LiabilitiesCurrent": 168825000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Interest coverage",
+      "formula": "OperatingIncomeLoss / InterestExpense",
+      "value": 50.8807,
+      "inputs": {
+        "OperatingIncomeLoss": 155237000000.0,
+        "InterestExpense": 3051000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Net profit margin",
+      "formula": "NetIncomeLoss / Revenues",
+      "value": 0.4031,
+      "inputs": {
+        "NetIncomeLoss": 133749000000.0,
+        "Revenues": 331839000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Return on equity",
+      "formula": "NetIncomeLoss / StockholdersEquity",
+      "value": 0.3023,
+      "inputs": {
+        "NetIncomeLoss": 133749000000.0,
+        "StockholdersEquity": 442387000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Free cash flow",
+      "formula": "OperatingCashFlow - CapitalExpenditure",
+      "value": 66987000000.0,
+      "inputs": {
+        "OperatingCashFlow": 182935000000.0,
+        "CapitalExpenditure": 115948000000.0
+      },
+      "note": null,
+      "unit": "USD"
+    },
+    {
+      "name": "Free cash flow margin",
+      "formula": "FreeCashFlow / Revenues",
+      "value": 0.2019,
+      "inputs": {
+        "FreeCashFlow": 66987000000.0,
+        "Revenues": 331839000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Net debt",
+      "formula": "LongTermDebt + CommercialPaper - CashAndEquivalents - ShortTermInvestments",
+      "value": 19359000000.0,
+      "inputs": {
+        "LongTermDebt": 40294000000.0,
+        "CashAndEquivalents": 20935000000.0
+      },
+      "note": null,
+      "unit": "USD"
+    },
+    {
+      "name": "Net debt to free cash flow",
+      "formula": "NetDebt / FreeCashFlow",
+      "value": 0.289,
+      "inputs": {
+        "NetDebt": 19359000000.0,
+        "FreeCashFlow": 66987000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    }
+  ],
+  "warnings": [
+    "CommercialPaper is not reported for 2026-06-30. Counted as zero in net debt.",
+    "ShortTermInvestments is not reported for 2026-06-30. Counted as zero in net debt."
+  ]
+}
