@@ -1,0 +1,39 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "metric": "FreeCashFlowMargin",
+  "unit": "ratio",
+  "points": [
+    {
+      "period_end": "2022-09-24",
+      "value": 0.2826,
+      "growth": null,
+      "source_filed": "2024-11-01"
+    },
+    {
+      "period_end": "2023-09-30",
+      "value": 0.2598,
+      "growth": null,
+      "source_filed": "2025-10-31"
+    },
+    {
+      "period_end": "2024-09-28",
+      "value": 0.2783,
+      "growth": null,
+      "source_filed": "2026-11-03"
+    },
+    {
+      "period_end": "2025-09-27",
+      "value": 0.2373,
+      "growth": null,
+      "source_filed": "2026-11-03"
+    },
+    {
+      "period_end": "2026-09-26",
+      "value": 0.2841,
+      "growth": null,
+      "source_filed": "2026-11-03"
+    }
+  ],
+  "cagr": null
+}

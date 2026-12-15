@@ -1,0 +1,112 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "period_end": "2026-09-26",
+  "source_form": "10-K",
+  "source_filed": "2026-11-03",
+  "ratios": [
+    {
+      "name": "Debt to equity",
+      "formula": "Liabilities / StockholdersEquity",
+      "value": 2.609,
+      "inputs": {
+        "Liabilities": 292455000000.0,
+        "StockholdersEquity": 112093000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Current ratio",
+      "formula": "AssetsCurrent / LiabilitiesCurrent",
+      "value": 1.0232,
+      "inputs": {
+        "AssetsCurrent": 173857000000.0,
+        "LiabilitiesCurrent": 169915000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Interest coverage",
+      "formula": "OperatingIncomeLoss / InterestExpense",
+      "value": null,
+      "inputs": {
+        "OperatingIncomeLoss": 158063000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Net profit margin",
+      "formula": "NetIncomeLoss / Revenues",
+      "value": 0.276,
+      "inputs": {
+        "NetIncomeLoss": 132175000000.0,
+        "Revenues": 478834000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Return on equity",
+      "formula": "NetIncomeLoss / StockholdersEquity",
+      "value": 1.1792,
+      "inputs": {
+        "NetIncomeLoss": 132175000000.0,
+        "StockholdersEquity": 112093000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Free cash flow",
+      "formula": "OperatingCashFlow - CapitalExpenditure",
+      "value": 136056000000.0,
+      "inputs": {
+        "OperatingCashFlow": 145097000000.0,
+        "CapitalExpenditure": 9041000000.0
+      },
+      "note": null,
+      "unit": "USD"
+    },
+    {
+      "name": "Free cash flow margin",
+      "formula": "FreeCashFlow / Revenues",
+      "value": 0.2841,
+      "inputs": {
+        "FreeCashFlow": 136056000000.0,
+        "Revenues": 478834000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    },
+    {
+      "name": "Net debt",
+      "formula": "LongTermDebt + CommercialPaper - CashAndEquivalents - ShortTermInvestments",
+      "value": 23389000000.0,
+      "inputs": {
+        "LongTermDebt": 78114000000.0,
+        "CommercialPaper": 1997000000.0,
+        "CashAndEquivalents": 36305000000.0,
+        "ShortTermInvestments": 20417000000.0
+      },
+      "note": null,
+      "unit": "USD"
+    },
+    {
+      "name": "Net debt to free cash flow",
+      "formula": "NetDebt / FreeCashFlow",
+      "value": 0.1719,
+      "inputs": {
+        "NetDebt": 23389000000.0,
+        "FreeCashFlow": 136056000000.0
+      },
+      "note": null,
+      "unit": "ratio"
+    }
+  ],
+  "warnings": [
+    "InterestExpense is not reported for 2026-09-26."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Apple Inc.",
+  "cik": "0000320193",
+  "tickers": [
+    "AAPL"
+  ],
+  "exchanges": [
+    "Nasdaq"
+  ],
+  "industry": "Electronic Computers",
+  "sic_code": "3571",
+  "fiscal_year_end": "09-25",
+  "state_of_incorporation": "CA"
+}

@@ -1,0 +1,39 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "metric": "FreeCashFlow",
+  "unit": "USD",
+  "points": [
+    {
+      "period_end": "2022-09-24",
+      "value": 111443000000.0,
+      "growth": 0.1989,
+      "source_filed": "2024-11-01"
+    },
+    {
+      "period_end": "2023-09-30",
+      "value": 99584000000.0,
+      "growth": -0.1064,
+      "source_filed": "2025-10-31"
+    },
+    {
+      "period_end": "2024-09-28",
+      "value": 108807000000.0,
+      "growth": 0.0926,
+      "source_filed": "2026-11-03"
+    },
+    {
+      "period_end": "2025-09-27",
+      "value": 98767000000.0,
+      "growth": -0.0923,
+      "source_filed": "2026-11-03"
+    },
+    {
+      "period_end": "2026-09-26",
+      "value": 136056000000.0,
+      "growth": 0.3775,
+      "source_filed": "2026-11-03"
+    }
+  ],
+  "cagr": 0.0512
+}
