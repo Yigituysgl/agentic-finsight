@@ -7,7 +7,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from agentic_finsight.filings import download_filing, extract_item_1a, html_to_text
+from agentic_finsight.filings import (
+    download_filing,
+    extract_item_1a,
+    html_to_text,
+    remove_page_furniture,
+)
+from agentic_finsight.rag import split_risk_factors
 
 
 def main(ticker: str) -> None:
@@ -17,10 +23,15 @@ def main(ticker: str) -> None:
     html = download_filing(url, os.environ["SEC_USER_AGENT"])
     section = extract_item_1a(html_to_text(html))
 
-    print(f"{ticker}: {len(section):,} characters in Item 1A\n")
-    print(section[:400])
-    print("\n[...]\n")
-    print(section[-400:])
+    cleaned = remove_page_furniture(section)
+    chunks = split_risk_factors(cleaned, ticker, url)
+
+    print(
+        f"{ticker}: {len(section):,} -> {len(cleaned):,} characters, {len(chunks)} chunks\n"
+    )
+    print(cleaned[-400:])
+    print("\n--- second chunk ---\n")
+    print(chunks[1].text)
 
 
 if __name__ == "__main__":

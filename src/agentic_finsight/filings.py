@@ -1,6 +1,7 @@
 """Download 10-K filings and extract the Item 1A risk factors section."""
 
 import re
+from collections import Counter
 from pathlib import Path
 
 import httpx
@@ -15,6 +16,9 @@ ITEM_1A_START = re.compile(r"item\s*1a\.?\s*risk\s+factors", re.IGNORECASE)
 ITEM_1A_END = re.compile(
     r"item\s*(?:1b\.?\s*unresolved\s+staff\s+comments|1c\.?\s*cybersecurity|2\.?\s*properties)",
     re.IGNORECASE,
+)
+RUNNING_HEADER = re.compile(
+    r"part\s+[ivx]+|item\s+\d+[a-c]?(\s*,\s*\d+[a-c]?)*", re.IGNORECASE
 )
 MIN_SECTION_CHARS = 5_000
 
@@ -61,3 +65,26 @@ def extract_item_1a(text: str) -> str:
     if len(best) < MIN_SECTION_CHARS:
         raise ValueError("Could not find an Item 1A risk factors section")
     return best
+
+
+def remove_page_furniture(text: str, min_repeats: int = 3, max_length: int = 80) -> str:
+    """Drop short lines that repeat on every page, such as page numbers and running headers.
+
+    Digits are masked before counting, so "Apple Inc. | 2026 Form 10-K | 19" and
+    "... | 20" count as the same line.
+    """
+
+    def key(line: str) -> str:
+        return re.sub(r"\d+", "#", line.strip())
+
+    lines = text.splitlines()
+    counts = Counter(key(line) for line in lines if len(line.strip()) <= max_length)
+
+    def is_furniture(line: str) -> bool:
+        return len(line.strip()) <= max_length and counts[key(line)] >= min_repeats
+
+    kept = [line for line in lines if not is_furniture(line)]
+    # The next item's running header can sit just before its heading and appear only once.
+    while kept and RUNNING_HEADER.fullmatch(kept[-1].strip()):
+        kept.pop()
+    return "\n".join(kept)

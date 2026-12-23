@@ -1,6 +1,10 @@
 import pytest
 
-from agentic_finsight.filings import extract_item_1a, html_to_text
+from agentic_finsight.filings import (
+    extract_item_1a,
+    html_to_text,
+    remove_page_furniture,
+)
 
 
 def test_html_to_text_keeps_words_split_across_spans():
@@ -36,3 +40,19 @@ def test_extracts_section_body_not_table_of_contents():
 def test_rejects_filing_without_real_section():
     with pytest.raises(ValueError):
         extract_item_1a(make_10k("Too short."))
+
+
+def test_removes_repeated_page_furniture():
+    risks = [
+        "Demand may fall.",
+        "Costs may rise.",
+        "Rules may change.",
+        "Rivals may win.",
+    ]
+    pages = [
+        f"{risk}\n{page}\nPART I\nItem 1A" for page, risk in enumerate(risks, start=14)
+    ]
+
+    cleaned = remove_page_furniture("\n".join(pages) + "\nItem 1B, 1C")
+
+    assert cleaned.splitlines() == risks
