@@ -1,20 +1,22 @@
 """Analyst agent: turns collected figures and risk evidence into claims tied to evidence ids."""
 
 import json
+import re
 from typing import Any
 
 from pydantic import BaseModel, Field
 
-from agentic_finsight.rag import RiskChunk
 from agentic_finsight.config import STRUCTURED_OUTPUT_METHOD
+from agentic_finsight.rag import RiskChunk
 
 ANALYST_PROMPT = """You are an equity analyst writing for a busy reader.
 Use only the figures and risk excerpts provided. Every claim must cite at least one evidence
-id from the input, for example "ratio:Net debt", "trend:FreeCashFlowMargin" or "risk:10".
-Do not calculate new numbers; quote figures as given. When a figure has a data warning,
-say so instead of drawing a firm conclusion from it. Debt to equity and return on equity
-can be inflated by share buybacks, so judge leverage with net debt and net debt to free
-cash flow."""
+id from the input, for example "ratio:Net profit margin", "trend:FreeCashFlowMargin" or
+"risk:10". Do not calculate new numbers; quote figures as given. Ratios computed with a
+missing input are listed under excluded_figures and are not in the evidence; mention them
+only as a data gap, never as a finding. Debt to equity and return on equity can be inflated
+by share buybacks, so judge leverage with net debt and net debt to free cash flow when they
+are in the evidence."""
 
 
 class Claim(BaseModel):
@@ -39,13 +41,41 @@ class Analysis(BaseModel):
     )
 
 
+def _compact(name: str) -> str:
+    return name.replace(" ", "").lower()
+
+
+def unreliable_ratios(ratios: list[dict[str, Any]]) -> set[str]:
+    """Find ratios computed with a missing input, directly or through another such ratio."""
+    # A prompt asking the model to be careful with these figures was not followed, so the
+    # code keeps them out of the evidence instead.
+    unreliable: set[str] = set()
+    changed = True
+    while changed:
+        changed = False
+        for ratio in ratios:
+            if ratio["name"] in unreliable:
+                continue
+            terms = set(re.findall(r"[A-Za-z]+", ratio["formula"]))
+            missing = terms - set(ratio["inputs"])
+            compact_terms = {_compact(term) for term in terms}
+            inherited = any(_compact(name) in compact_terms for name in unreliable)
+            if missing or inherited:
+                unreliable.add(ratio["name"])
+                changed = True
+    return unreliable
+
+
 def evidence_catalog(
     financials: dict[str, Any], chunks: list[RiskChunk]
 ) -> dict[str, Any]:
-    """Give every figure and risk excerpt an id that the Analyst can cite."""
+    """Give every reliable figure and risk excerpt an id that the Analyst can cite."""
+    ratios = financials["ratios"]["ratios"]
+    excluded = unreliable_ratios(ratios)
     catalog: dict[str, Any] = {
         f"ratio:{ratio['name']}": ratio["value"]
-        for ratio in financials["ratios"]["ratios"]
+        for ratio in ratios
+        if ratio["name"] not in excluded
     }
     for metric, trend in financials["trends"].items():
         values = [
@@ -88,13 +118,19 @@ def analyze(
     llm: Any, financials: dict[str, Any], chunks: list[RiskChunk]
 ) -> tuple[Analysis, list[str]]:
     """Ask the LLM for an analysis, then keep only claims backed by real evidence ids."""
+    excluded = sorted(unreliable_ratios(financials["ratios"]["ratios"]))
     catalog = evidence_catalog(financials, chunks)
     context = {
         "company": financials["profile"],
         "fiscal_year_end": financials["ratios"]["period_end"],
         "data_warnings": financials["ratios"]["warnings"],
+        "excluded_figures": excluded,
         "evidence": catalog,
     }
+    notes = [
+        f"Left ratio:{name} out of the analysis because an input is not reported."
+        for name in excluded
+    ]
     analyst = llm.with_structured_output(
         Analysis, method=STRUCTURED_OUTPUT_METHOD, include_raw=True
     )
@@ -105,5 +141,6 @@ def analyze(
     for _ in range(2):
         result = analyst.invoke(messages)
         if result["parsed"] is not None:
-            return verify_claims(result["parsed"], catalog)
+            analysis, warnings = verify_claims(result["parsed"], catalog)
+            return analysis, notes + warnings
     raise ValueError("The Analyst did not return a valid analysis after two attempts")

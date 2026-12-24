@@ -6,6 +6,7 @@ import pytest
 from agentic_finsight.analyst import (
     Analysis,
     Claim,
+    unreliable_ratios,
     analyze,
     evidence_catalog,
     verify_claims,
@@ -62,7 +63,8 @@ def make_analysis(*risks: Claim) -> Analysis:
 def test_catalog_names_figures_trends_and_risk_chunks():
     catalog = evidence_catalog(msft_financials(), CHUNKS)
 
-    assert catalog["ratio:Net debt"] == 19359000000.0
+    assert "ratio:Net debt" not in catalog
+    assert "ratio:Net debt to free cash flow" not in catalog
     assert catalog["trend:Revenues"]["cagr"] == 0.1374
     assert catalog["risk:10"].startswith("Our cloud and AI strategy")
 
@@ -91,10 +93,34 @@ def test_analyze_retries_once_after_invalid_output():
     analysis, warnings = analyze(llm, msft_financials(), CHUNKS)
 
     assert analysis.risks == [claim]
-    assert warnings == []
+    assert warnings == [
+        "Left ratio:Net debt out of the analysis because an input is not reported.",
+        "Left ratio:Net debt to free cash flow out of the analysis because an input is not reported.",
+    ]
     assert llm.calls == 2
 
 
 def test_analyze_fails_loudly_after_two_invalid_outputs():
     with pytest.raises(ValueError, match="valid analysis"):
         analyze(FakeAnalystLLM(None, None), msft_financials(), CHUNKS)
+
+
+def test_unreliable_ratios_follow_missing_inputs():
+    ratios = [
+        {
+            "name": "Net debt to free cash flow",
+            "formula": "NetDebt / FreeCashFlow",
+            "inputs": {"NetDebt": 1.0, "FreeCashFlow": 1.0},
+        },
+        {
+            "name": "Net debt",
+            "formula": "LongTermDebt - CashAndEquivalents - ShortTermInvestments",
+            "inputs": {"LongTermDebt": 1.0, "CashAndEquivalents": 1.0},
+        },
+        {
+            "name": "Free cash flow",
+            "formula": "OperatingCashFlow - CapitalExpenditure",
+            "inputs": {"OperatingCashFlow": 1.0, "CapitalExpenditure": 1.0},
+        },
+    ]
+    assert unreliable_ratios(ratios) == {"Net debt", "Net debt to free cash flow"}
