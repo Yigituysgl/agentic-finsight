@@ -16,7 +16,11 @@ id from the input, for example "ratio:Net profit margin", "trend:FreeCashFlowMar
 missing input are listed under excluded_figures and are not in the evidence; mention them
 only as a data gap, never as a finding. Debt to equity and return on equity can be inflated
 by share buybacks, so judge leverage with net debt and net debt to free cash flow when they
-are in the evidence."""
+are in the evidence.
+Each trend states its first year, last year and direction. Discuss every trend. A trend
+moving against the company, such as a falling margin, belongs under risks. Low leverage,
+strong interest coverage and rising revenue or margins are strengths; never present a sign
+of financial strength as a risk."""
 
 
 class Claim(BaseModel):
@@ -43,6 +47,14 @@ class Analysis(BaseModel):
 
 def _compact(name: str) -> str:
     return name.replace(" ", "").lower()
+
+
+def _direction(start: float, end: float) -> str:
+    if end > start:
+        return "up"
+    if end < start:
+        return "down"
+    return "flat"
 
 
 def unreliable_ratios(ratios: list[dict[str, Any]]) -> set[str]:
@@ -78,10 +90,20 @@ def evidence_catalog(
         if ratio["name"] not in excluded
     }
     for metric, trend in financials["trends"].items():
-        values = [
+        values = sorted(
             [point["period_end"][:4], point["value"]] for point in trend["points"]
-        ]
-        catalog[f"trend:{metric}"] = {"values": values, "cagr": trend["cagr"]}
+        )
+        first, last = values[0], values[-1]
+        # The code states the direction so the model only judges whether it is good or bad.
+        catalog[f"trend:{metric}"] = {
+            "values": values,
+            "cagr": trend["cagr"],
+            "change": {
+                "from": first,
+                "to": last,
+                "direction": _direction(first[1], last[1]),
+            },
+        }
     for chunk in chunks:
         catalog[chunk.id] = chunk.text
     return catalog
@@ -115,6 +137,20 @@ def verify_claims(
     return verified, warnings
 
 
+def uncited_trends(analysis: Analysis, catalog: dict[str, Any]) -> list[str]:
+    """Report trends the Analyst never cited, so a missing story does not pass silently."""
+    cited = {
+        item
+        for claim in analysis.summary + analysis.strengths + analysis.risks
+        for item in claim.evidence
+    }
+    return [
+        f"The Analyst did not discuss {key}."
+        for key in catalog
+        if key.startswith("trend:") and key not in cited
+    ]
+
+
 def analyze(
     llm: Any, financials: dict[str, Any], chunks: list[RiskChunk]
 ) -> tuple[Analysis, list[str]]:
@@ -143,5 +179,5 @@ def analyze(
         result = analyst.invoke(messages)
         if result["parsed"] is not None:
             analysis, warnings = verify_claims(result["parsed"], catalog)
-            return analysis, notes + warnings
+            return analysis, notes + warnings + uncited_trends(analysis, catalog)
     raise ValueError("The Analyst did not return a valid analysis after two attempts")

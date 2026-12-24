@@ -7,6 +7,7 @@ from agentic_finsight.analyst import (
     Analysis,
     Claim,
     unreliable_ratios,
+    uncited_trends,
     analyze,
     evidence_catalog,
     verify_claims,
@@ -66,6 +67,8 @@ def test_catalog_names_figures_trends_and_risk_chunks():
     assert "ratio:Net debt" not in catalog
     assert "ratio:Net debt to free cash flow" not in catalog
     assert catalog["trend:Revenues"]["cagr"] == 0.1374
+    assert catalog["trend:Revenues"]["change"]["direction"] == "up"
+    assert catalog["trend:FreeCashFlowMargin"]["change"]["direction"] == "down"
     assert catalog["risk:10"].startswith("Our cloud and AI strategy")
 
 
@@ -93,10 +96,11 @@ def test_analyze_retries_once_after_invalid_output():
     analysis, warnings = analyze(llm, msft_financials(), CHUNKS)
 
     assert analysis.risks == [claim]
-    assert warnings == [
-        "Left ratio:Net debt out of the analysis because an input is not reported.",
-        "Left ratio:Net debt to free cash flow out of the analysis because an input is not reported.",
-    ]
+    assert len(warnings) == 6
+    assert warnings[0] == (
+        "Left ratio:Net debt out of the analysis because an input is not reported."
+    )
+    assert "The Analyst did not discuss trend:FreeCashFlowMargin." in warnings
     assert llm.calls == 2
 
 
@@ -142,3 +146,12 @@ def test_verify_checks_summary_claims():
 
     assert [claim.statement for claim in verified.summary] == ["Margins are high."]
     assert len(warnings) == 1
+
+
+def test_uncited_trends_are_reported():
+    catalog = {"trend:Revenues": {}, "trend:FreeCashFlowMargin": {}, "risk:10": "text"}
+    claim = Claim(statement="Revenue grew.", evidence=["trend:Revenues"])
+
+    warnings = uncited_trends(make_analysis(claim), catalog)
+
+    assert warnings == ["The Analyst did not discuss trend:FreeCashFlowMargin."]
