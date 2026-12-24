@@ -1,5 +1,10 @@
 from agentic_finsight.analyst import Analysis, Claim
-from agentic_finsight.reporter import Report, report_figures, write_report
+from agentic_finsight.reporter import (
+    Report,
+    report_figures,
+    write_report,
+    render_markdown,
+)
 
 ANALYSIS = Analysis(
     summary=[
@@ -85,3 +90,10 @@ def test_write_report_falls_back_to_the_template():
     assert report.headline == "MICROSOFT CORP: financial position and key risks"
     assert report.overview == "Revenue reached $331.84 B."
     assert "12%" in warnings[0]
+
+
+def test_render_markdown_adds_data_notes():
+    text = render_markdown(GOOD, ["ShortTermInvestments is not reported."])
+
+    assert text.startswith("# Microsoft keeps growing\n")
+    assert "## Data notes\n\n- ShortTermInvestments is not reported.\n" in text

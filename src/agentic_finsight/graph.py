@@ -6,8 +6,9 @@ from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from agentic_finsight.analyst import Analysis, analyze
+from agentic_finsight.analyst import Analysis, analyze, evidence_catalog
 from agentic_finsight.rag import RiskChunk, collection_name, split_risk_factors
+from agentic_finsight.reporter import Report, write_report
 from agentic_finsight.research import (
     RiskQuery,
     collect_financials,
@@ -22,6 +23,7 @@ class ReportState(TypedDict, total=False):
     risk_plan: list[RiskQuery]
     evidence: list[RiskChunk]
     analysis: Analysis
+    report: Report
     # Every agent adds its own warnings, so the reducer appends instead of overwriting.
     warnings: Annotated[list[str], operator.add]
 
@@ -31,9 +33,10 @@ def build_graph(
     index: Any,
     planner_llm: Any,
     analyst_llm: Any,
+    reporter_llm: Any,
     load_risk_text: Callable[[str], str],
 ) -> Any:
-    """Wire the Researcher and the Analyst into a compiled LangGraph app."""
+    """Wire the Researcher, the Analyst and the Reporter into a compiled LangGraph app."""
 
     async def researcher(state: ReportState) -> dict[str, Any]:
         ticker = state["ticker"].upper()
@@ -59,10 +62,23 @@ def build_graph(
         )
         return {"analysis": analysis, "warnings": warnings}
 
+    def reporter(state: ReportState) -> dict[str, Any]:
+        financials = state["financials"]
+        catalog = evidence_catalog(financials, state["evidence"])
+        report, warnings = write_report(
+            reporter_llm,
+            state["analysis"],
+            catalog,
+            financials["ratios"]["company_name"],
+        )
+        return {"report": report, "warnings": warnings}
+
     graph = StateGraph(ReportState)
     graph.add_node("researcher", researcher)
     graph.add_node("analyst", analyst)
+    graph.add_node("reporter", reporter)
     graph.add_edge(START, "researcher")
     graph.add_edge("researcher", "analyst")
-    graph.add_edge("analyst", END)
+    graph.add_edge("analyst", "reporter")
+    graph.add_edge("reporter", END)
     return graph.compile()

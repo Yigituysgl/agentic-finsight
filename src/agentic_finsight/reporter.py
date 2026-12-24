@@ -90,3 +90,25 @@ def write_report(
         ]
     warning = f"Reporter failed the number check ({problem}); used the template report."
     return template_report(analysis, company), [warning]
+
+
+def render_markdown(report: Report, notes: list[str]) -> str:
+    """Lay the note out as Markdown, with data notes written by code at the end."""
+    lines = [
+        f"# {report.headline}",
+        "",
+        "## Overview",
+        "",
+        report.overview,
+        "",
+        "## Performance",
+        "",
+        report.performance,
+        "",
+        "## Risks",
+        "",
+        report.risks,
+    ]
+    if notes:
+        lines += ["", "## Data notes", ""] + [f"- {note}" for note in notes]
+    return "\n".join(lines) + "\n"
