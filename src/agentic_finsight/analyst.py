@@ -29,8 +29,8 @@ class Claim(BaseModel):
 
 
 class Analysis(BaseModel):
-    summary: str = Field(
-        description="Two or three sentences on the company's financial position"
+    summary: list[Claim] = Field(
+        description="Two or three claims on the company's financial position"
     )
     strengths: list[Claim] = Field(description="Up to four strengths")
     risks: list[Claim] = Field(
@@ -107,6 +107,7 @@ def verify_claims(
 
     verified = analysis.model_copy(
         update={
+            "summary": supported(analysis.summary),
             "strengths": supported(analysis.strengths),
             "risks": supported(analysis.risks),
         }

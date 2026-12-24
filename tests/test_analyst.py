@@ -57,7 +57,7 @@ class FakeAnalystLLM:
 
 
 def make_analysis(*risks: Claim) -> Analysis:
-    return Analysis(summary="s", strengths=[], risks=list(risks), data_caveats=[])
+    return Analysis(summary=[], strengths=[], risks=list(risks), data_caveats=[])
 
 
 def test_catalog_names_figures_trends_and_risk_chunks():
@@ -124,3 +124,21 @@ def test_unreliable_ratios_follow_missing_inputs():
         },
     ]
     assert unreliable_ratios(ratios) == {"Net debt", "Net debt to free cash flow"}
+
+
+def test_verify_checks_summary_claims():
+    catalog = {"ratio:Net profit margin": 0.4031}
+    analysis = Analysis(
+        summary=[
+            Claim(statement="Margins are high.", evidence=["ratio:Net profit margin"]),
+            Claim(statement="Liquidity is ample.", evidence=[]),
+        ],
+        strengths=[],
+        risks=[],
+        data_caveats=[],
+    )
+
+    verified, warnings = verify_claims(analysis, catalog)
+
+    assert [claim.statement for claim in verified.summary] == ["Margins are high."]
+    assert len(warnings) == 1
