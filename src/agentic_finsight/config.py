@@ -4,3 +4,5 @@
 PLANNER_MODEL = "openai/gpt-oss-20b"
 ANALYST_MODEL = "openai/gpt-oss-120b"
 REPORTER_MODEL = "qwen/qwen3.8-27b"
+# Groq constrains the reply to the JSON schema; tool calling failed on long inputs with gpt-oss-20b.
+STRUCTURED_OUTPUT_METHOD = "json_schema"

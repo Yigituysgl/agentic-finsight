@@ -10,7 +10,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 from agentic_finsight.mcp_client import parse_tool_result
 from agentic_finsight.rag import RiskChunk
-
+from agentic_finsight.config import STRUCTURED_OUTPUT_METHOD
 
 TREND_METRICS = ("Revenues", "NetIncomeLoss", "FreeCashFlow", "FreeCashFlowMargin")
 TREND_YEARS = 5
@@ -120,7 +120,9 @@ def plan_risk_queries(
     llm: Any, financials: dict[str, Any]
 ) -> tuple[list[RiskQuery], list[str]]:
     """Ask the LLM which risks to search for; fall back to a fixed plan if it fails twice."""
-    planner = llm.with_structured_output(RiskPlan, include_raw=True)
+    planner = llm.with_structured_output(
+        RiskPlan, method=STRUCTURED_OUTPUT_METHOD, include_raw=True
+    )
     messages = [("system", PLANNER_PROMPT), ("human", planning_context(financials))]
     problems = []
     for _ in range(2):
@@ -128,7 +130,7 @@ def plan_risk_queries(
             result = planner.invoke(messages)
         # Any API or validation failure is recorded and retried; the report must not stop here.
         except Exception as error:
-            problems.append(type(error).__name__)
+            problems.append(f"{type(error).__name__}: {str(error)[:300]}")
             continue
         if result["parsed"] is not None:
             return result["parsed"].queries, []

@@ -66,7 +66,7 @@ class FakePlannerLLM:
         self.failures = failures
         self.calls = 0
 
-    def with_structured_output(self, schema, include_raw=False):
+    def with_structured_output(self, schema, **kwargs):
         return self
 
     def invoke(self, messages):

@@ -88,3 +88,9 @@ def remove_page_furniture(text: str, min_repeats: int = 3, max_length: int = 80)
     while kept and RUNNING_HEADER.fullmatch(kept[-1].strip()):
         kept.pop()
     return "\n".join(kept)
+
+
+def load_risk_factors(url: str, user_agent: str) -> str:
+    """Download a 10-K (or read it from the cache) and return its cleaned Item 1A text."""
+    html = download_filing(url, user_agent)
+    return remove_page_furniture(extract_item_1a(html_to_text(html)))
