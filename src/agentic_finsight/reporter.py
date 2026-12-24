@@ -14,12 +14,23 @@ Use only the claims and figures provided. Every number you write must appear in 
 figures, rounded to at most two decimals; do not calculate differences, sums or new
 percentages. Write counts in words and give no dates other than years. Connect claims
 where the evidence supports it, for example a falling margin with heavy investment risks.
-Keep a neutral, professional tone and give no investment advice."""
+Keep a neutral, professional tone and give no investment advice.Free cash flow measures cash generation, not liquidity; describe liquidity only with the
+current ratio.Write margins, growth rates and returns as percentages, never as decimals. The headline
+and the overview give the big picture in words, covering both the main strength and the
+main weakness, with at most one figure each. Detailed figures belong in the performance
+and risks sections, and each appears only once there."""
 
 
 class Report(BaseModel):
-    headline: str = Field(description="One sentence that names the company")
-    overview: str = Field(description="One paragraph on the overall financial position")
+    headline: str = Field(
+        description=(
+            "One sentence that names the company and states the main finding, for "
+            "example 'ExampleCo grows revenue while its cash margin narrows'"
+        )
+    )
+    overview: str = Field(
+        description="Two or three sentences on the overall position, strengths and weaknesses"
+    )
     performance: str = Field(
         description="One paragraph on growth, profitability and cash"
     )

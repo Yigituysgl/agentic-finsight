@@ -38,7 +38,7 @@ async def main(ticker: str) -> None:
     analysis_path.write_text(
         json.dumps(state["analysis"].model_dump(), indent=2), encoding="utf-8"
     )
-    notes = state["financials"]["ratios"]["warnings"] + state["warnings"]
+    notes = state["analysis"].data_caveats
     report_path = output / f"report_{ticker.lower()}.md"
     report_path.write_text(render_markdown(state["report"], notes), encoding="utf-8")
     print(f"Saved {analysis_path} and {report_path}")

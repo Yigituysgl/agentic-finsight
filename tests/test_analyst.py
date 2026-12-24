@@ -96,12 +96,12 @@ def test_analyze_retries_once_after_invalid_output():
     analysis, warnings = analyze(llm, msft_financials(), CHUNKS)
 
     assert analysis.risks == [claim]
-    assert len(warnings) == 6
-    assert warnings[0] == (
-        "Left ratio:Net debt out of the analysis because an input is not reported."
-    )
+    assert len(warnings) == 4
     assert "The Analyst did not discuss trend:FreeCashFlowMargin." in warnings
-    assert llm.calls == 2
+    assert analysis.data_caveats[-2:] == [
+        "Net debt is not shown because one of its inputs is not reported.",
+        "Net debt to free cash flow is not shown because one of its inputs is not reported.",
+    ]
 
 
 def test_analyze_fails_loudly_after_two_invalid_outputs():

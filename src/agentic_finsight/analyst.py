@@ -165,7 +165,7 @@ def analyze(
         "evidence": catalog,
     }
     notes = [
-        f"Left ratio:{name} out of the analysis because an input is not reported."
+        f"{name} is not shown because one of its inputs is not reported."
         for name in excluded
     ]
     analyst = llm.with_structured_output(
@@ -179,5 +179,8 @@ def analyze(
         result = analyst.invoke(messages)
         if result["parsed"] is not None:
             analysis, warnings = verify_claims(result["parsed"], catalog)
-            return analysis, notes + warnings + uncited_trends(analysis, catalog)
+            # Data notes for the reader come from code, not from the model.
+            caveats = financials["ratios"]["warnings"] + notes
+            analysis = analysis.model_copy(update={"data_caveats": caveats})
+            return analysis, warnings + uncited_trends(analysis, catalog)
     raise ValueError("The Analyst did not return a valid analysis after two attempts")
