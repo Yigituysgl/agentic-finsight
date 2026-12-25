@@ -1,9 +1,9 @@
 from agentic_finsight.analyst import Analysis, Claim
 from agentic_finsight.reporter import (
     Report,
+    render_markdown,
     report_figures,
     write_report,
-    render_markdown,
 )
 
 ANALYSIS = Analysis(

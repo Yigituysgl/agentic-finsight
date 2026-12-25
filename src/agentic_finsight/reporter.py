@@ -48,9 +48,7 @@ def report_figures(analysis: Analysis, catalog: dict[str, Any]) -> dict[str, Any
 
 
 def report_text(report: Report) -> str:
-    return "\n".join(
-        [report.headline, report.overview, report.performance, report.risks]
-    )
+    return f"{report.headline}\n{report.overview}\n{report.performance}\n{report.risks}"
 
 
 def template_report(analysis: Analysis, company: str) -> Report:
@@ -95,8 +93,10 @@ def write_report(
             ("ai", report.model_dump_json()),
             (
                 "human",
-                f"These figures are not in the evidence: {unsupported}. "
-                "Rewrite the note without them.",
+                (
+                    f"These figures are not in the evidence: {unsupported}. "
+                    "Rewrite the note without them."
+                ),
             ),
         ]
     warning = f"Reporter failed the number check ({problem}); used the template report."

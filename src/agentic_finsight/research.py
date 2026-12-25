@@ -8,9 +8,10 @@ import json
 from typing import Any
 
 from pydantic import BaseModel, Field
+
+from agentic_finsight.config import STRUCTURED_OUTPUT_METHOD
 from agentic_finsight.mcp_client import parse_tool_result
 from agentic_finsight.rag import RiskChunk
-from agentic_finsight.config import STRUCTURED_OUTPUT_METHOD
 
 TREND_METRICS = ("Revenues", "NetIncomeLoss", "FreeCashFlow", "FreeCashFlowMargin")
 TREND_YEARS = 5
@@ -129,7 +130,7 @@ def plan_risk_queries(
         try:
             result = planner.invoke(messages)
         # Any API or validation failure is recorded and retried; the report must not stop here.
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             problems.append(f"{type(error).__name__}: {str(error)[:300]}")
             continue
         if result["parsed"] is not None:

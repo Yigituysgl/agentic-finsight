@@ -85,20 +85,21 @@
     {
       "name": "Net debt",
       "formula": "LongTermDebt + CommercialPaper - CashAndEquivalents - ShortTermInvestments",
-      "value": 19359000000.0,
+      "value": -36549000000.0,
       "inputs": {
         "LongTermDebt": 40294000000.0,
-        "CashAndEquivalents": 20935000000.0
+        "CashAndEquivalents": 20935000000.0,
+        "ShortTermInvestments": 55908000000.0
       },
-      "note": null,
+      "note": "Negative net debt means cash exceeds debt.",
       "unit": "USD"
     },
     {
       "name": "Net debt to free cash flow",
       "formula": "NetDebt / FreeCashFlow",
-      "value": 0.289,
+      "value": -0.5456,
       "inputs": {
-        "NetDebt": 19359000000.0,
+        "NetDebt": -36549000000.0,
         "FreeCashFlow": 66987000000.0
       },
       "note": null,
@@ -106,7 +107,6 @@
     }
   ],
   "warnings": [
-    "CommercialPaper is not reported for 2026-06-30. Counted as zero in net debt.",
-    "ShortTermInvestments is not reported for 2026-06-30. Counted as zero in net debt."
+    "CommercialPaper is not reported for 2026-06-30. Counted as zero in net debt."
   ]
 }

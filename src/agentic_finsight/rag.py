@@ -8,7 +8,6 @@ import chromadb
 from chromadb.config import Settings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-
 # About 300 tokens per chunk, so a handful of chunks fits the Analyst's token budget.
 CHUNK_SIZE = 1_200
 CHUNK_OVERLAP = 150

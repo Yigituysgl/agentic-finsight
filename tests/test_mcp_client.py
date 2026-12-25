@@ -1,5 +1,6 @@
-from agentic_finsight.mcp_client import parse_tool_result
 import pytest
+
+from agentic_finsight.mcp_client import parse_tool_result
 
 
 def test_parses_json_from_single_text_block():

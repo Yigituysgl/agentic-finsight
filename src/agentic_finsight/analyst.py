@@ -45,6 +45,12 @@ class Analysis(BaseModel):
     )
 
 
+# Measured across 25 companies: most that report no commercial paper issue none, and any
+# gap is small next to their debt, so it may count as zero. A missing cash item can flip net
+# debt from net cash to net debt, so every other missing input still hides the ratio.
+ZERO_WHEN_MISSING = {"CommercialPaper"}
+
+
 def _compact(name: str) -> str:
     return name.replace(" ", "").lower()
 
@@ -69,7 +75,7 @@ def unreliable_ratios(ratios: list[dict[str, Any]]) -> set[str]:
             if ratio["name"] in unreliable:
                 continue
             terms = set(re.findall(r"[A-Za-z]+", ratio["formula"]))
-            missing = terms - set(ratio["inputs"])
+            missing = terms - set(ratio["inputs"]) - ZERO_WHEN_MISSING
             compact_terms = {_compact(term) for term in terms}
             inherited = any(_compact(name) in compact_terms for name in unreliable)
             if missing or inherited:

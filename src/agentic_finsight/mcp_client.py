@@ -7,7 +7,7 @@ from typing import Any
 from fastmcp.client.transports import StdioTransport
 
 # Pinned so a server release cannot silently change this application's data.
-MCP_PACKAGE = "sec-financial-analyst-mcp@1.1.0"
+MCP_PACKAGE = "sec-financial-analyst-mcp@1.2.0"
 
 
 def build_transport() -> StdioTransport:

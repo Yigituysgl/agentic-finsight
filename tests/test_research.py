@@ -2,6 +2,7 @@ import asyncio
 from pathlib import Path
 
 import pytest
+
 from agentic_finsight.rag import RiskChunk
 from agentic_finsight.research import (
     DEFAULT_PLAN,
@@ -13,7 +14,6 @@ from agentic_finsight.research import (
     plan_risk_queries,
     planning_context,
 )
-
 
 FIXTURES = Path(__file__).parent / "fixtures" / "msft"
 
@@ -85,7 +85,7 @@ def test_planning_context_is_compact_and_carries_the_figures():
 
     assert len(context) < 3_000
     assert "FreeCashFlowMargin" in context
-    assert "ShortTermInvestments is not reported" in context
+    assert "CommercialPaper is not reported" in context
 
 
 def test_planner_returns_llm_queries():

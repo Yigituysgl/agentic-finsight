@@ -6,10 +6,10 @@ import pytest
 from agentic_finsight.analyst import (
     Analysis,
     Claim,
-    unreliable_ratios,
-    uncited_trends,
     analyze,
     evidence_catalog,
+    uncited_trends,
+    unreliable_ratios,
     verify_claims,
 )
 from agentic_finsight.rag import RiskChunk
@@ -64,8 +64,8 @@ def make_analysis(*risks: Claim) -> Analysis:
 def test_catalog_names_figures_trends_and_risk_chunks():
     catalog = evidence_catalog(msft_financials(), CHUNKS)
 
-    assert "ratio:Net debt" not in catalog
-    assert "ratio:Net debt to free cash flow" not in catalog
+    assert catalog["ratio:Net debt"] == -36549000000.0
+    assert catalog["ratio:Net debt to free cash flow"] == -0.5456
     assert catalog["trend:Revenues"]["cagr"] == 0.1374
     assert catalog["trend:Revenues"]["change"]["direction"] == "up"
     assert catalog["trend:FreeCashFlowMargin"]["change"]["direction"] == "down"
@@ -98,9 +98,8 @@ def test_analyze_retries_once_after_invalid_output():
     assert analysis.risks == [claim]
     assert len(warnings) == 4
     assert "The Analyst did not discuss trend:FreeCashFlowMargin." in warnings
-    assert analysis.data_caveats[-2:] == [
-        "Net debt is not shown because one of its inputs is not reported.",
-        "Net debt to free cash flow is not shown because one of its inputs is not reported.",
+    assert analysis.data_caveats == [
+        "CommercialPaper is not reported for 2026-06-30. Counted as zero in net debt."
     ]
 
 
@@ -155,3 +154,20 @@ def test_uncited_trends_are_reported():
     warnings = uncited_trends(make_analysis(claim), catalog)
 
     assert warnings == ["The Analyst did not discuss trend:FreeCashFlowMargin."]
+
+
+def test_missing_commercial_paper_does_not_hide_net_debt():
+    ratios = [
+        {
+            "name": "Net debt",
+            "formula": "LongTermDebt + CommercialPaper - CashAndEquivalents",
+            "inputs": {"LongTermDebt": 1.0, "CashAndEquivalents": 1.0},
+        },
+        {
+            "name": "Net cash",
+            "formula": "CashAndEquivalents - ShortTermInvestments",
+            "inputs": {"CashAndEquivalents": 1.0},
+        },
+    ]
+
+    assert unreliable_ratios(ratios) == {"Net cash"}

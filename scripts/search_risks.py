@@ -13,7 +13,7 @@ from agentic_finsight.filings import (
     html_to_text,
     remove_page_furniture,
 )
-from agentic_finsight.rag import collection_name, open_index, split_risk_factors
+from agentic_finsight.rag import open_index, split_risk_factors
 
 QUESTIONS = (
     "AI regulation and responsible AI",
